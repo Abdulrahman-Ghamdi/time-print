@@ -2160,6 +2160,28 @@ button, input { font: inherit; color: inherit; }
   .calc-ink, .calc-swap, .calc-x { transition: none; }
 }
 
+/* ================= Phones: the page itself scrolls =================
+   On a laptop nothing scrolls but the inner lists. On a phone that leaves boxes scrolling inside
+   boxes, which a finger can't drive (the inner box catches the swipe and the page sticks). So on
+   phones the whole page scrolls like any website, every tab takes its full height, and only the
+   long tables keep a scroll of their own. */
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  body { overflow-x: hidden; overflow-y: visible; }
+  .app { height: auto; min-height: 100dvh; grid-template-rows: auto auto; }
+  .app > main, .panel { height: auto; min-height: 0; overflow: visible; }
+  .panel-prophets, .panel-record, .tw, .panel-ramadan, .rm-host, .rm-plate { display: block; height: auto; }
+  .plate { height: auto; }
+  .pv, .pv-body, .pv-focus { height: auto; min-height: 0; overflow: visible; }
+  .pv-list { flex: none; max-height: 340px; }
+  .pv [data-scroll], .tw-scroll, .cl-hbody, .cp-evs { overscroll-behavior: auto; -webkit-overflow-scrolling: touch; }
+  .tw-scroll { max-height: 72vh; }
+  .cl-hbody { max-height: 68vh; }
+  /* The prophets' rail slides sideways under the finger instead of piling the names together. */
+  .pv-rail { overflow-x: auto; padding-inline: 12px; scrollbar-width: none; }
+  .pv-rail ol { grid-auto-columns: 52px; width: max-content; }
+}
+
 :root[lang="ar"] body :where(.ld-also small, .seal-part small, .seal-note, .pv-dates > span small, .pv-gap, .cy-mark small, .wd-chip, .pm-msg, .ro-l, .ro-s, .sh-line, .sh-line small, .tw-find-msg, .timeline thead th, .chip, .yc-l, .yc-s, .rx-hint, .ov-event, .ov-headline small, .ov-c small, .ov-col em, .ov-table th, .rm-matrix th, .rm-matrix tbody td, .rm-y small, .rm-y em, .rm-legend, .rm-grid .rm-wd, .rm-sec-head p, .cy-epoch, .cy-end, .wd-badge, .wd-badge small, .cy-math span, .rr-head label, .rr-unit, .wl-per, .rr-why, .brand p, .pm-label, .pv-stop small, .pv-rd, .pv-legend, .pv-facts-line, .pv-fact-go, .pv-fact-l, .pv-reveal-l span, .pv-reads dd small, .pv-special thead th, .pv-special tbody th small, .pv-ascent thead th small, .pv-ascent tbody th, .cl-ev, .cl-ev small, .cl-o, .cl-hd small, .cl-hg, .cl-rail span, .cl-three dt, .cl-three dd small, .cl-key, .cl-more, .cp-evs li small, .cl-nowt, .cl-mw span, .ol-def, .ol-cap p, .ol-legend, .ol-y, .ol-now small, .ol-find-msg, .olc-k, .olr-labels span, .olc-date small, .olc-tile small, .olc-tile span, .olc-why, .olc-evs small) { font-size: 13px; }
 
 </style>
